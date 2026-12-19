@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261923;
-	b=SttywCQ0HVVOci+u+8nVVjA2wPyyY1OqcEGyB4bQLQXYWggNDf70TtvMp8WYMvhfU44Y
-	 ouII0gWIY26ZWWkdNSOnGOkhQRvNzMTF8n29jt75PjoIk7vgQWHfsHQWXmq7q0XVbzClM
-	 Zcfjq5bP50nbFkW0+oz5fUCXPOXvc/LV0yp4tbNjBVSItD/TMQIArQ7tRFOLxXMdb+x2y
-	 H8f9iPLKCN0NtVOg+3bsf3X1j/pdArJcQzBvCn2r7NNKqiCGUhifauLp2RnTHXSbjZnMY
-	 XEDCQqc3PBt1BehFMQG9N4bKgN9L/3DubAHHcVGyBapNNv3JbfSApuVleL/zFSzo5Gg==
+	t=1797684620;
+	b=SAAnAoTlHaHHdCkqOaPzkXojk4evW++2PxP5Tqphqm2ax07GX8AUJD2mgj5moIF+HVic
+	 koR6v3vRwK3uFA1nDOy7RAWg9Fgl4/pmCZRp3/JCybIBCSRGfC4brUEa+LiorvczH3tte
+	 wEGu0dytprmNfMfZumYm4NZ/S/QYM8DURM8szGfBW1+XjeBgURi9mRZQZbVhmmpYA6Sxf
+	 PPYfoGBHEgWvR1Q6XpnVP9FwLOWyolkTbGpLwMKJb0KXwkUF52lXF5C5bS4jQMcbWgVVs
+	 NihcjG4DREABBhGDz6Mt2oW/RWTfiHDHTFnOPFOk0n6Tsg6vVB6t3IrXqkp4lfkvj0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797684620;
 	h=DKIM-Signature:Received:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:To:Date:Message-Id:
 	 X-Linux-Kernel-Version:X-Linux-Kernel-Full-URL:
 	 X-Linux-Kernel-Patch-URL;
-	bh=sNvcjXqfr/AYU4XlbAq199r9jxrOby8QTC2CkcPaFw8=;
-	b=0ri341zqL0YaQiC8geZJzGjWdh0MwiNEKN778983oq05unBOiz4K11LR0QRS13+TKgly
-	 41xeHMmUVPHoWFTyTyTMcFLlPfnj4Tf1iEMni7sQK2DUvxMyQmvJp5w22GA4QFDcpxu7M
-	 VPmz4ZTFkCckMmj4C9UgtNv6JiUYqBbmJ1zVSpgDrr9tXrveVyP8nb+7wmuQOh17rgvoF
-	 wdADmMYbmXL0SSDmOuR6HR2q/m8ZywAZurx+aUlRt2C3xhfrfoykzoawaaXUrrmG8/JF/
-	 aBK7kXWy8MQ/Bv34RB/slPOP5yy9oDaXhW485lDhKRivnDutjIE5SKF0lOlCzezVUwg==
+	bh=9+huLfvIci53iZuJdw1bhEQIHqq5Fc5kCjkQobchYKE=;
+	b=nItfOjPOjg7gwGb5gVBkn9TP3NKfUz03bChtWLDJumFzxVdBb7p5+ho3fconJpU2murM
+	 kqC4EEdDX6sV0iffLNMzvNI3nGSO15uQSv1ebhl/mOVXND6c4G2hSZ44QHgJMuUkPcGG0
+	 Fcfx69WBv7fRYNNC7B4m8V1VL0QsWPtAjZ/iMdZ5OnKDGxeaqOfiXbzUVc86giWk/r5Ij
+	 RvI0pUFi5KLHTlq2kniJkKVZKZMjFVo8MV9iNwNlgb1ZaJBZln0FdQ2FJ85wxeJmm+Qbm
+	 Kqbps3cbdfkSWaPQMtmz+D4nOfLCQR2hyV2Rp1twPC4BkbB7/e3TXWAD1cfBhJ+zILA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100A0606A331
-	for <linux-kernel-announce@vger.kernel.org>; Mon, 14 Dec 2026 15:25:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85DD606A32F
+	for <linux-kernel-announce@vger.kernel.org>; Sat, 19 Dec 2026 12:50:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.kernel.org;
-	s=subspace20261015; t=1797261923;
-	bh=sNvcjXqfr/AYU4XlbAq199r9jxrOby8QTC2CkcPaFw8=;
+	s=subspace20261015; t=1797684619;
+	bh=9+huLfvIci53iZuJdw1bhEQIHqq5Fc5kCjkQobchYKE=;
 	h=Subject:From:To:Date;
-	b=XC9vHkLqiyCj2/bPioJk0ujWnsVmaOP3M/b5QA+Pg0StltQd6YuE8Jt6jYxkhMLrw
-	 bt/LH2YcueG66wTIQHsd/dWNXqGzJ23zcjjOhXQYgg9UjBeygaJVrof9kcja13j9gT
-	 0I5pcWkDC8k8NHbJgQXUaUKj/D1JwDAGZkp+6GFQ0pezy8O3Uetx5uo9g/cB+ihg2b
-	 b9V8DuDk3kzYIHtAKrCQzndWV6FOWPuJbTZb6EasyHfyQLLryhzbk0EVY6KEqczSc8
-	 YSci+K/2m3YT2wN1NnkcfD19JyX+5OQIFPozDkOUdfb57itl/6stggr8jjwb7jmyFq
-	 mponYGbZ2Uh2g==
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7361F00936
-	for <linux-kernel-announce@vger.kernel.org>; Mon, 14 Dec 2026 15:25:22 +0000 (UTC)
+	b=rbqM1j0vXhZZYlDH+/IkJ8HMvCC/jy8R7n+q9+IUXZ9MU9IAgGEbti+Z41mfwKmad
+	 5SwI9Ilr8owTwXTrEu1WGM7l3T14A4onTlCpn9kfmTGo0ASEVtNEXfilhKJrZq2hUY
+	 npxCQlWMMI4C/DgGzJJERvP0QkkvJ4ipokFRB5JIqpkf7xX6WrdFdHXQNzK7QyTI50
+	 bVaRP+uMeUrPukIAZaqxNyHQQWMlFSrgoG6qje0GxQqFFoz7/mhQO0ATkPx5KRxwTk
+	 nifaHcCV2yOCS7EPtOTqlgKp0cQnn5vhddBci8i9chowZV11nkSJurofOkEu3Y0cky
+	 jXz5bAyVYAhhA==
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 952E61F000D9
+	for <linux-kernel-announce@vger.kernel.org>; Sat, 19 Dec 2026 12:50:19 +0000 (UTC)
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3AD53808236
-	for <linux-kernel-announce@vger.kernel.org>; Mon, 14 Dec 2026 15:25:22 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 72C6639358EC
+	for <linux-kernel-announce@vger.kernel.org>; Sat, 19 Dec 2026 12:50:19 +0000 (UTC)
 Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-kernel-announce@vger.kernel.org
 List-Id: <linux-kernel-announce.vger.kernel.org>
@@ -52,21 +52,21 @@ List-Owner: <mailto:linux-kernel-announce+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Subject: Linux kernel 6.6.165 released
+Subject: Linux kernel 6.1.196 released
 From: Linux Kernel Distribution System <kdist@linux.kernel.org>
 To: linux-kernel-announce@vger.kernel.org
-Date: Mon, 14 Dec 2026 15:25:21 +0000
-Message-Id: <20261214152521.release-6.6.165@kdist.linux.kernel.org>
-X-Linux-Kernel-Version: 6.6.165
-X-Linux-Kernel-Full-URL: https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.165.tar.xz
-X-Linux-Kernel-Patch-URL: https://cdn.kernel.org/pub/linux/kernel/v6.x/patch-6.6.165.xz
+Date: Sat, 19 Dec 2026 12:50:17 +0000
+Message-Id: <20261219125017.release-6.1.196@kdist.linux.kernel.org>
+X-Linux-Kernel-Version: 6.1.196
+X-Linux-Kernel-Full-URL: https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.1.196.tar.xz
+X-Linux-Kernel-Patch-URL: https://cdn.kernel.org/pub/linux/kernel/v6.x/patch-6.1.196.xz
 
-Linux kernel version 6.6.165 is now available:
+Linux kernel version 6.1.196 is now available:
 
-Full source:    https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.165.tar.xz
-Patch:          https://cdn.kernel.org/pub/linux/kernel/v6.x/patch-6.6.165.xz
-PGP Signature:  https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.165.tar.sign
+Full source:    https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.1.196.tar.xz
+Patch:          https://cdn.kernel.org/pub/linux/kernel/v6.x/patch-6.1.196.xz
+PGP Signature:  https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.1.196.tar.sign
 
 You can view the summary of the changes at the following URL:
-https://git.kernel.org/stable/ds/v6.6.165/v6.6.164
+https://git.kernel.org/stable/ds/v6.1.196/v6.1.195
 
